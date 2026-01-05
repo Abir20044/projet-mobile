@@ -1,35 +1,86 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Home, Search, ShoppingBag, Heart, User } from 'lucide-react-native';
+import { View } from 'react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: '#000',
+        tabBarInactiveTintColor: '#888',
+        tabBarStyle: {
+          height: 60,
+          paddingBottom: 10,
+          backgroundColor: '#FFF',
+          borderTopWidth: 1,
+          borderTopColor: '#EEE',
+        },
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+      }}
+    >
+      {/* 1. L'ACCUEIL */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Accueil',
+          tabBarIcon: ({ color }) => <Home size={24} color={color} />,
         }}
       />
+
+      {/* 2. LE CATALOGUE */}
+      <Tabs.Screen
+        name="catalogue"
+        options={{
+          title: 'Shopping',
+          tabBarIcon: ({ color }) => <Search size={24} color={color} />,
+        }}
+      />
+
+      {/* 3. LE PANIER */}
+      <Tabs.Screen
+        name="panier"
+        options={{
+          title: 'Panier',
+          tabBarIcon: ({ color }) => <ShoppingBag size={24} color={color} />,
+        }}
+      />
+
+      {/* 4. LES FAVORIS */}
+      <Tabs.Screen
+        name="favoris"
+        options={{
+          title: 'Mes favoris',
+          tabBarIcon: ({ color }) => <Heart size={24} color={color} />,
+        }}
+      />
+
+      {/* 5. LE COMPTE */}
+      <Tabs.Screen
+        name="compte"
+        options={{
+          title: 'Mon compte',
+          tabBarIcon: ({ color }) => <User size={24} color={color} />,
+        }}
+      />
+
+      {/* ======================================================= */}
+      {/* ON CACHE LES ONGLETS INDÉSIRABLES ICI                     */}
+      {/* ======================================================= */}
+
+      <Tabs.Screen
+        name="order-details"
+        options={{
+          href: null, // Cache l'icône de l'historique en bas
+        }}
+      />
+
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          href: null, // Cache l'icône explore en bas
         }}
       />
+
     </Tabs>
   );
 }
